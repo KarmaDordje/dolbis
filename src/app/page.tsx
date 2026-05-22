@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Globe, MessageCircle, Send, Mail, ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Montserrat } from "next/font/google";
 
@@ -101,12 +100,6 @@ export default function HomePage() {
           {/* Top Left Header */}
           <div className="flex items-center gap-6 text-white/90">
             <span className="text-[10px] font-semibold tracking-[0.2em]">SINCE 1994</span>
-            <div className="flex items-center gap-2">
-              <div className="p-1.5 border border-white/10 rounded hover:bg-brand-green/20 hover:text-brand-green hover:border-brand-green/30 transition-all cursor-pointer pointer-events-auto"><Globe size={12} /></div>
-              <div className="p-1.5 border border-white/10 rounded hover:bg-brand-green/20 hover:text-brand-green hover:border-brand-green/30 transition-all cursor-pointer pointer-events-auto"><MessageCircle size={12} /></div>
-              <div className="p-1.5 border border-white/10 rounded hover:bg-brand-green/20 hover:text-brand-green hover:border-brand-green/30 transition-all cursor-pointer pointer-events-auto"><Send size={12} /></div>
-              <div className="p-1.5 border border-white/10 rounded hover:bg-brand-green/20 hover:text-brand-green hover:border-brand-green/30 transition-all cursor-pointer pointer-events-auto"><Mail size={12} /></div>
-            </div>
           </div>
 
           {/* Bottom Left Details */}
@@ -137,28 +130,6 @@ export default function HomePage() {
             <Link href="/about" className="hover:text-brand-green transition-colors">O NAS</Link>
             <Link href="/contact" className="hover:text-brand-green transition-colors">KONTAKT</Link>
             <Link href="/faq" className="hover:text-brand-green transition-colors">FAQ</Link>
-          </div>
-
-          {/* Bottom Right Controls */}
-          <div className="flex flex-col items-center gap-12 pointer-events-auto">
-            {/* Pagination indicators */}
-            <div className="flex flex-col items-center gap-3 text-white">
-              <div className="w-[1px] h-4 bg-white/30 mb-1"></div>
-              <div className="w-1.5 h-1.5 bg-brand-green rotate-45 shadow-[0_0_10px_rgba(147,192,63,0.8)]"></div>
-              <div className="w-1.5 h-1.5 border border-white/50 rotate-45"></div>
-              <div className="w-1.5 h-1.5 border border-white/50 rotate-45"></div>
-              <div className="w-[1px] h-4 bg-white/30 mt-1"></div>
-            </div>
-            
-            {/* Arrows */}
-            <div className="flex gap-4">
-              <button className="w-10 h-10 flex items-center justify-center bg-black/20 backdrop-blur-md border border-white/10 rounded hover:bg-brand-green/20 hover:text-brand-green transition-all text-white/70">
-                <ArrowLeft size={16} strokeWidth={2} />
-              </button>
-              <button className="w-10 h-10 flex items-center justify-center bg-brand-green backdrop-blur-md border border-brand-green/20 rounded hover:bg-brand-green-light transition-all text-black">
-                <ArrowRight size={16} strokeWidth={2} />
-              </button>
-            </div>
           </div>
         </motion.div>
 

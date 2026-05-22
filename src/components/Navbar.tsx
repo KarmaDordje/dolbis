@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { Montserrat } from "next/font/google";
-import { Globe, MessageCircle, Mail } from "lucide-react";
 
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800", "900"] });
 
@@ -50,13 +49,8 @@ export function Navbar() {
           ))}
         </div>
 
-        {/* Icons */}
+        {/* Action Button */}
         <div className="flex items-center gap-4">
-          <div className="hidden sm:flex items-center gap-2 text-white/50">
-            <Globe size={14} className="hover:text-brand-green transition-colors cursor-pointer" />
-            <MessageCircle size={14} className="hover:text-brand-green transition-colors cursor-pointer" />
-            <Mail size={14} className="hover:text-brand-green transition-colors cursor-pointer" />
-          </div>
           <Link 
             href="/contact" 
             className="px-5 py-2 bg-brand-green hover:bg-brand-green-light text-black text-[10px] font-black tracking-widest transition-all rounded shadow-[0_0_20px_rgba(147,192,63,0.3)]"
