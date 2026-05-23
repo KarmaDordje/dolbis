@@ -25,7 +25,7 @@ export default function HomePage() {
         />
       </div>
 
-      {/* The SINGLE Blur Overlay - Desktop Mask, Mobile subtle gradient */}
+      {/* The Desktop Blur Overlay - Single Div with a Tiled Mask for a seamless "common" look */}
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -35,33 +35,55 @@ export default function HomePage() {
           '--x2': 'min(97.5vw, calc(50vw + 800px))',
           '--y1': 'min(5vh, calc(50vh - 350px))',
           '--y2': 'max(95vh, calc(50vh + 350px))',
-          '--R': '32px',
+          '--R': '2rem',
           WebkitMaskImage: `
-            linear-gradient(to bottom, black var(--y1), transparent var(--y1)),
-            linear-gradient(to top, black calc(100% - var(--y2)), transparent calc(100% - var(--y2))),
-            linear-gradient(to right, black var(--x1), transparent var(--x1)),
-            linear-gradient(to left, black calc(100% - var(--x2)), transparent calc(100% - var(--x2))),
+            linear-gradient(black, black), linear-gradient(black, black),
+            linear-gradient(black, black), linear-gradient(black, black),
             radial-gradient(circle at 100% 100%, transparent var(--R), black calc(var(--R) + 0.5px)),
             radial-gradient(circle at 0% 100%, transparent var(--R), black calc(var(--R) + 0.5px)),
             radial-gradient(circle at 100% 0%, transparent var(--R), black calc(var(--R) + 0.5px)),
             radial-gradient(circle at 0% 0%, transparent var(--R), black calc(var(--R) + 0.5px))
           `,
           maskImage: `
-            linear-gradient(to bottom, black var(--y1), transparent var(--y1)),
-            linear-gradient(to top, black calc(100% - var(--y2)), transparent calc(100% - var(--y2))),
-            linear-gradient(to right, black var(--x1), transparent var(--x1)),
-            linear-gradient(to left, black calc(100% - var(--x2)), transparent calc(100% - var(--x2))),
+            linear-gradient(black, black), linear-gradient(black, black),
+            linear-gradient(black, black), linear-gradient(black, black),
             radial-gradient(circle at 100% 100%, transparent var(--R), black calc(var(--R) + 0.5px)),
             radial-gradient(circle at 0% 100%, transparent var(--R), black calc(var(--R) + 0.5px)),
             radial-gradient(circle at 100% 0%, transparent var(--R), black calc(var(--R) + 0.5px)),
             radial-gradient(circle at 0% 0%, transparent var(--R), black calc(var(--R) + 0.5px))
           `,
+          WebkitMaskPosition: `
+            top left, bottom left,
+            left var(--y1), right var(--y1),
+            var(--x1) var(--y1), calc(100vw - var(--x2)) var(--y1),
+            var(--x1) calc(100vh - var(--y2)), calc(100vw - var(--x2)) calc(100vh - var(--y2))
+          `,
+          maskPosition: `
+            top left, bottom left,
+            left var(--y1), right var(--y1),
+            var(--x1) var(--y1), calc(100vw - var(--x2)) var(--y1),
+            var(--x1) calc(100vh - var(--y2)), calc(100vw - var(--x2)) calc(100vh - var(--y2))
+          `,
+          WebkitMaskSize: `
+            100% var(--y1), 100% calc(100vh - var(--y2)),
+            var(--x1) calc(var(--y2) - var(--y1)), calc(100vw - var(--x2)) calc(var(--y2) - var(--y1)),
+            var(--R) var(--R), var(--R) var(--R),
+            var(--R) var(--R), var(--R) var(--R)
+          `,
+          maskSize: `
+            100% var(--y1), 100% calc(100vh - var(--y2)),
+            var(--x1) calc(var(--y2) - var(--y1)), calc(100vw - var(--x2)) calc(var(--y2) - var(--y1)),
+            var(--R) var(--R), var(--R) var(--R),
+            var(--R) var(--R), var(--R) var(--R)
+          `,
+          WebkitMaskRepeat: 'no-repeat',
+          maskRepeat: 'no-repeat'
         } as React.CSSProperties}
         className="absolute inset-0 pointer-events-none z-10 backdrop-blur-3xl bg-brand-dark/40 hidden md:block"
       />
       
-      {/* Mobile-only subtle vignette and blur */}
-      <div className="absolute inset-0 pointer-events-none z-10 bg-gradient-to-b from-brand-dark/80 via-transparent to-brand-dark/80 backdrop-blur-[2px] md:hidden" />
+      {/* Mobile-only subtle vignette */}
+      <div className="absolute inset-0 pointer-events-none z-10 bg-gradient-to-b from-brand-dark/90 via-transparent to-brand-dark/90 md:hidden" />
 
       {/* Mobile Fullscreen Menu Overlay */}
       <motion.div
